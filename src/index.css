@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-casa-head: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --font-casa-body: var(--font-casa-head);
+  --font-casa-serif: "Instrument Serif", Georgia, serif;
+  --font-plex-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --casa-ink: #080708;
+  --casa-white: #ffffff;
+  --casa-paper: #edf5fc;
+  --casa-grey: #9a9a9a;
+  --casa-muted: #5e5e5e;
+  --casa-accent: #2176ff;
+  --casa-accent-light: #5c9bff;
+  --casa-accent-deep: #0f52c9;
+  --casa-surface: var(--casa-paper);
+  --casa-grad: linear-gradient(
+    120deg,
+    var(--casa-accent-light) 0%,
+    var(--casa-accent) 50%,
+    var(--casa-accent-deep) 100%
+  );
+  --casa-scrim: linear-gradient(
+    rgba(0, 0, 0, 0),
+    rgba(10, 10, 10, 0.35) 45%,
+    rgba(10, 10, 10, 0.78)
+  );
+  --cvw: min(1vw, 15.36px);
+}
+
+html {
+  font-family: var(--font-casa-body);
+  background-color: var(--casa-ink);
+  color: var(--casa-ink);
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background-color: var(--casa-ink);
+}
+
+/* Signature italic alpine-blue-gradient serif span with generous paint padding so swashes & descenders never clip */
+.casa-serif-grad {
+  display: inline-block;
+  font-family: var(--font-casa-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.15;
+  padding-inline: 0.08em 0.16em;
+  margin-inline: -0.04em -0.08em;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+  background-image: var(--casa-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Diagonal alpha gradient mask sweep with ample horizontal coverage so right-hand characters never fade at rest */
+.casa-mask-line {
+  -webkit-mask-image: linear-gradient(
+    115deg,
+    #080708 42%,
+    rgba(8, 7, 8, 0.22) 56%,
+    transparent 68%
+  );
+  mask-image: linear-gradient(
+    115deg,
+    #080708 42%,
+    rgba(8, 7, 8, 0.22) 56%,
+    transparent 68%
+  );
+  -webkit-mask-size: 400% 100%;
+  mask-size: 400% 100%;
+  -webkit-mask-position: 100% 100%;
+  mask-position: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Hairline border helpers */
+.border-casa-10 {
+  border-color: rgba(8, 7, 8, 0.1);
+}
+.border-casa-12 {
+  border-color: rgba(8, 7, 8, 0.12);
+}
+.border-casa-15 {
+  border-color: rgba(8, 7, 8, 0.15);
+}
+
+/* Section responsive padding */
+.casa-section {
+  padding-inline: 5vw;
+  padding-block: clamp(64px, 8vw, 130px);
+}
+
+@media (max-width: 767px) {
+  .casa-section {
+    padding-inline: 20px;
+    padding-block: 56px;
+  }
+}
+
+/* Animated underline hover */
+.casa-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.casa-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.8, 0.1, 0.2, 0.9);
+}
+
+.casa-underline:hover::after {
+  animation: casaUnderlineSweep 0.55s cubic-bezier(0.8, 0.1, 0.2, 0.9);
+}
+
+@keyframes casaUnderlineSweep {
+  0% {
+    transform-origin: right center;
+    transform: scaleX(1);
+  }
+  45% {
+    transform-origin: right center;
+    transform: scaleX(0);
+  }
+  50% {
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+  100% {
+    transform-origin: left center;
+    transform: scaleX(1);
+  }
+}
+
+/* Ambient footer glow float keyframes */
+@keyframes casaBlobFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(var(--s0, 1));
+  }
+  50% {
+    transform: translate3d(var(--dx, 12vw), var(--dy, -14vh), 0)
+      scale(var(--s1, 1.2));
+  }
+}
+
+.casa-footer-blob {
+  animation: casaBlobFloat var(--dur, 13s) ease-in-out var(--delay, -3s) infinite;
+}
+
+/* Equalizer bar animation for active soundtrack */
+@keyframes casaEqBar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.casa-eq-bar {
+  animation: casaEqBar 0.85s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--casa-paper);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(33, 118, 255, 0.45);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--casa-accent);
+}
+
+@keyframes casaMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.casa-marquee {
+  display: flex;
+  width: max-content;
+  animation: casaMarquee 32s linear infinite;
+}
+
+.casa-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .casa-mask-line {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
