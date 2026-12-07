@@ -97,6 +97,11 @@ export const ShowreelSection: React.FC = () => {
       });
 
       mm.add('(max-width: 767px)', () => {
+        const pillHeight = 58;
+        const gapAboveHeadline = 22;
+        const getMobilePillY = () =>
+          headline.offsetTop - stage.clientHeight / 2 - pillHeight / 2 - gapAboveHeadline;
+
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: section,
@@ -104,6 +109,7 @@ export const ShowreelSection: React.FC = () => {
             end: 'bottom bottom',
             scrub: 0.6,
             pin: stage,
+            invalidateOnRefresh: true,
             onEnter: () => {
               if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 videoRef.current?.play().catch(() => {});
@@ -120,18 +126,18 @@ export const ShowreelSection: React.FC = () => {
           .fromTo(
             videoBox,
             {
-              width: '116px',
-              height: '58px',
+              width: '124px',
+              height: `${pillHeight}px`,
               borderRadius: '999px',
-              x: '76px',
-              y: '-92px',
+              x: '0px',
+              y: getMobilePillY,
             },
             {
               width: '100vw',
               height: '100svh',
               borderRadius: '0px',
               x: '0px',
-              y: '0px',
+              y: 0,
               duration: 0.72,
               ease: 'power2.inOut',
             },
@@ -161,7 +167,7 @@ export const ShowreelSection: React.FC = () => {
         {/* Background Headline */}
         <h2
           ref={headlineRef}
-          className="relative z-10 max-w-[92vw] text-center text-[40px] sm:text-[62px] md:text-[7.2vw] font-normal leading-[1.12] tracking-[-0.028em] text-[#080708] select-none"
+          className="relative z-10 mt-14 md:mt-0 max-w-[92vw] text-center text-[40px] sm:text-[62px] md:text-[7.2vw] font-normal leading-[1.12] tracking-[-0.028em] text-[#080708] select-none"
         >
           <span className="inline-block">We Craft Journeys</span>
           <span className="hidden md:inline-block w-[18vw]" />
